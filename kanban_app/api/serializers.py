@@ -22,10 +22,10 @@ class BoardCreateSerializer(serializers.ModelSerializer):
 class BoardListSerializer(serializers.ModelSerializer):
     """Return board summaries with membership and task counts."""
 
-    member_count = serializers.SerializerMethodField()
-    ticket_count = serializers.SerializerMethodField()
-    tasks_to_do_count = serializers.SerializerMethodField()
-    tasks_high_prio_count = serializers.SerializerMethodField()
+    member_count = serializers.IntegerField(read_only=True)
+    ticket_count = serializers.IntegerField(read_only=True)
+    tasks_to_do_count = serializers.IntegerField(read_only=True)
+    tasks_high_prio_count = serializers.IntegerField(read_only=True)
     owner_id = serializers.IntegerField(read_only=True)
 
     class Meta:
@@ -39,18 +39,6 @@ class BoardListSerializer(serializers.ModelSerializer):
             "tasks_high_prio_count",
             "owner_id",
         ]
-
-    def get_member_count(self, obj):
-        return obj.members.count()
-
-    def get_ticket_count(self, obj):
-        return obj.tasks.count()
-
-    def get_tasks_to_do_count(self, obj):
-        return obj.tasks.filter(status="to-do").count()
-
-    def get_tasks_high_prio_count(self, obj):
-        return obj.tasks.filter(priority="high").count()
 
 
 class BoardMemberSerializer(serializers.ModelSerializer):
@@ -71,7 +59,7 @@ class TaskSerializer(serializers.ModelSerializer):
 
     assignee = BoardMemberSerializer(read_only=True)
     reviewer = BoardMemberSerializer(read_only=True)
-    comments_count = serializers.SerializerMethodField()
+    comments_count = serializers.IntegerField(read_only=True)
 
     class Meta:
         model = Task
@@ -87,9 +75,6 @@ class TaskSerializer(serializers.ModelSerializer):
             "due_date",
             "comments_count",
         ]
-
-    def get_comments_count(self, obj):
-        return obj.comments.count()
 
 
 class TaskCreateSerializer(serializers.ModelSerializer):

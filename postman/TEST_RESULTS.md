@@ -45,7 +45,7 @@ app after the successful full run. Public export metadata and runtime variable
 values were cleared, while base URL and fixture configuration were retained.
 No actual password or token is included. The environment example is empty.
 
-1. Start Django on `http://127.0.0.1:8001`.
+1. Start Django on `http://127.0.0.1:8000`.
 2. Import the collection and environment example into the Postman desktop app.
 3. Use existing local fictional test accounts: the owner login request uses
    `erika.tag2@example.com`; the member request uses `max@example.com`.
@@ -186,3 +186,23 @@ It was created as test setup through Django, not through the registration API.
 The run used temporary variables without keeping their values after the run.
 The 172-request collection was not rerun for these fixes; its earlier result
 remains recorded above. No official Academy PM result is claimed.
+
+## Mentor review follow-up - 22 October 2026
+
+After moving board and comment counters into annotated database queries, the
+complete collection was run again in the Postman desktop app against port 8000.
+
+| Requests | Assertions | Passed | Failed | Skipped | Execution errors |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 172 | 387 | 387 | 0 | 0 | 0 |
+
+The run included counters, nested task responses, partial board membership
+updates, permissions and fixture cleanup. The newly created boards (IDs 19 and
+20) were deleted by the approved run; their absence was checked afterwards.
+This is a local regression result, separate from the mentor's reported result.
+
+The separate frontend was then checked in Safari on port 5500 with backend
+port 8000. After logout, the configured local guest login succeeded. Login,
+board loading and assigned-task loading returned HTTP 200. The guest's board
+list was empty and displayed the corresponding message. No new data was
+created; this connection check did not repeat the complete frontend CRUD flow.
