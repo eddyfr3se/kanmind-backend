@@ -3,6 +3,9 @@
 A Django REST API for the Developer Akademie KanMind school project.
 It supports user registration, login, boards, tasks and comments.
 
+**[Open the live KanMind demo](https://chris-rauch.developerakademie.org/pages/auth/login.html)**
+Choose **Guest Log in** to try the demo.
+
 [Installation](#installation) · [Start](#start-the-backend) ·
 [Frontend](#frontend) · [Tests](#tests) · [Development diary](DEVELOPMENT_DIARY.md)
 
